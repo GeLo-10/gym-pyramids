@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --gold-primary: #f59e0b;
+    --dark-bg: #050505;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--dark-bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+:root[dir="rtl"] body {
+    font-family: 'Cairo', sans-serif;
+}
+
+.font-display {
+    font-family: 'Cinzel', serif;
+}
+
+.font-brand {
+    font-family: 'Cinzel Decorative', serif;
+}
+
+.text-gold {
+    background: linear-gradient(to bottom, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.3));
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+@keyframes slow-zoom {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-slow-zoom {
+    animation: slow-zoom 20s ease-in-out infinite alternate;
+}
+
+.perspective-2000 {
+    perspective: 2000px;
+}
+
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .font-brand {
+        letter-spacing: 0.1em;
+    }
+}
+
+/* ============================================================
+   GLASS ADMIN THEME
+   Scoped to .glass-admin so the storefront is completely
+   untouched. Remove the class from AdminDashboard.tsx to turn
+   the whole effect off.
+   ============================================================ */
+
+.glass-admin {
+    background:
+        radial-gradient(900px 520px at 12% -8%, rgba(245, 158, 11, 0.18), transparent 62%),
+        radial-gradient(760px 460px at 92% 4%, rgba(56, 189, 248, 0.12), transparent 58%),
+        radial-gradient(900px 620px at 65% 108%, rgba(168, 85, 247, 0.14), transparent 62%),
+        rgba(6, 6, 8, 0.82);
+    background-attachment: fixed;
+}
+
+/* Frosted panels — every dark surface in the console becomes glass */
+.glass-admin .bg-zinc-950,
+.glass-admin .bg-zinc-900 {
+    background: rgba(255, 255, 255, 0.045) !important;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Soft glass hairlines instead of hard zinc borders */
+.glass-admin .border-zinc-900,
+.glass-admin .border-zinc-800,
+.glass-admin .border-zinc-700 {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Sidebar — frosted glass with a soft moving highlight */
+.glass-admin aside {
+    /* Keep it fixed: relative would make the sidebar occupy layout space a
+       second time, squeezing the Overview cards beside it. */
+    position: fixed;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
+        rgba(10, 10, 14, 0.42) !important;
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 18px 0 60px rgba(0, 0, 0, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}
+.glass-admin aside::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(420px 320px at 0% 0%, rgba(245, 158, 11, 0.14), transparent 62%),
+        radial-gradient(380px 320px at 100% 100%, rgba(168, 85, 247, 0.10), transparent 60%);
+    pointer-events: none;
+}
+.glass-admin aside > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Brand tile */
+.glass-admin .gp-brand-tile {
+    background: linear-gradient(135deg, #fcd34d, #f59e0b 55%, #b45309) !important;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.glass-admin .gp-brand-tile:hover {
+    transform: rotate(-8deg) scale(1.08);
+    box-shadow: 0 0 34px rgba(245, 158, 11, 0.7);
+}
+
+/* Nav links — glass, lift and a light sweep on hover */
+.glass-admin .gp-nav-item {
+    position: relative;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid transparent;
+    transition:
+        transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background 0.32s ease,
+        border-color 0.32s ease,
+        box-shadow 0.32s ease,
+        color 0.32s ease;
+}
+.glass-admin .gp-nav-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -120%;
+    width: 70%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+}
+.glass-admin .gp-nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(245, 158, 11, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+.glass-admin .gp-nav-item:hover::before {
+    left: 130%;
+}
+.glass-admin .gp-nav-item svg {
+    color: rgba(255, 255, 255, 0.42);
+    transition: color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-admin .gp-nav-item:hover svg {
+    color: #fbbf24;
+    transform: scale(1.12) rotate(-6deg);
+}
+
+/* Currently open page */
+.glass-admin .gp-nav-active {
+    color: #0a0a0a !important;
+    font-weight: 800;
+    background: linear-gradient(100deg, rgba(245, 158, 11, 0.98), rgba(251, 191, 36, 0.82)) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transform: none;
+}
+.glass-admin .gp-nav-active svg,
+.glass-admin .gp-nav-active:hover svg {
+    color: #0a0a0a !important;
+    transform: none;
+}
+.glass-admin .gp-nav-active::before {
+    display: none;
+}
+
+/* Leave button */
+.glass-admin .gp-logout:hover {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.3);
+    background: rgba(248, 113, 113, 0.08);
+}
+.glass-admin .gp-logout:hover svg {
+    color: #f87171;
+    transform: translateX(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-admin .gp-nav-item,
+    .glass-admin .gp-nav-item::before,
+    .glass-admin .gp-brand-tile {
+        transition: none !important;
+    }
+}
+
+/* Top bar */
+.glass-admin header {
+    background: rgba(8, 8, 11, 0.45) !important;
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Inputs, selects and textareas inside the console */
+.glass-admin input,
+.glass-admin select,
+.glass-admin textarea {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    color: #fff;
+}
+
+.glass-admin input::placeholder,
+.glass-admin textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-admin input:focus,
+.glass-admin select:focus,
+.glass-admin textarea:focus {
+    outline: none;
+    border-color: rgba(245, 158, 11, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+/* Gentle row hover in tables */
+.glass-admin tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Scrollbar inside the console */
+.glass-admin ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Keep text readable on the frosted surfaces */
+.glass-admin .text-zinc-500,
+.glass-admin .text-zinc-600 {
+    color: rgba(255, 255, 255, 0.48) !important;
+}
+
+/* ============================================================
+   PHONE + DESKTOP SAFETY NET
+   ============================================================ */
+
+/* `clip` stops sideways scrolling without breaking sticky sections */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* iPhones zoom in automatically on any field under 16px — stop that */
+@media (max-width: 767px) {
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
+
+/* Keep the 3D backdrop light on phones */
+@media (max-width: 767px) {
+    canvas {
+        image-rendering: auto;
+    }
+}
+
+/* ============================================================
+   SHIRT GRID — ONE RULE FOR EVERY SCREEN
+   The page does not need a separate phone version. CSS picks the
+   layout from the screen width: 2 smaller shirts per row on a
+   phone, 1 on a very small phone, and 3 on a laptop/desktop.
+   minmax(0, 1fr) is what stops a wide image from stretching the
+   row off the side of a phone.
+   ============================================================ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .product-grid {
+        gap: 2rem 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 359px) {
+    .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
