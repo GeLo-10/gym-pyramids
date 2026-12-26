@@ -304,7 +304,7 @@ const printedWork = useMemo(() => listPrints(settings?.printed_work).filter(w =>
             <div className="py-24 text-center border border-zinc-900 rounded-3xl bg-zinc-950/30">
               <ShoppingCart className="w-12 h-12 text-zinc-800 mx-auto mb-4 opacity-50" />
               <p className="text-zinc-500 font-display tracking-widest uppercase text-sm">The Armory is currently being restocked...</p>
-              <p className="text-zinc-700 text-[10px] mt-2 uppercase tracking-tight">Ensure products are "ENABLED" in the Admin Panel to show them here.</p>
+              <p className="text-zinc-500 text-[10px] mt-2 uppercase tracking-tight">New gear is on its way. Check back soon.</p>
             </div>
           )}
         </div>
@@ -526,7 +526,7 @@ const printedWork = useMemo(() => listPrints(settings?.printed_work).filter(w =>
                 <div className="py-20 text-center border border-zinc-900 rounded-3xl bg-zinc-950/20 backdrop-blur-sm">
                    <ShoppingCart className="w-12 h-12 text-zinc-800 mx-auto mb-4 opacity-50" />
                    <p className="text-zinc-500 font-display tracking-widest uppercase text-sm">The Armory is currently being restocked...</p>
-                   <p className="text-zinc-700 text-[10px] mt-2 uppercase tracking-tight">Ensure products are "ENABLED" in the Admin Panel to show them here.</p>
+                   <p className="text-zinc-500 text-[10px] mt-2 uppercase tracking-tight">New gear is on its way. Check back soon.</p>
                 </div>
               )}
 
